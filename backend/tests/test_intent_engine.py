@@ -247,3 +247,35 @@ class TestSchedulerListings:
             assert isinstance(scheduler, str)
             assert len(scheduler) > 0
 
+
+class TestPromptTokenCount:
+    """Tests for the count_prompt_tokens utility function."""
+
+    def test_count_prompt_tokens_empty(self):
+        from app.services.intent_engine import count_prompt_tokens
+        assert count_prompt_tokens("") == 0
+
+    def test_count_prompt_tokens_single(self):
+        from app.services.intent_engine import count_prompt_tokens
+        assert count_prompt_tokens("a woman") == 1
+
+    def test_count_prompt_tokens_deduplication(self):
+        from app.services.intent_engine import count_prompt_tokens
+        # Tokens de-duplicated, preserving first-seen order
+        assert count_prompt_tokens("a woman, a woman, man") == 2
+
+    def test_count_prompt_tokens_normal(self):
+        from app.services.intent_engine import count_prompt_tokens
+        assert count_prompt_tokens("a woman, man, dog") == 3
+
+    def test_count_prompt_tokens_whitespace_only(self):
+        from app.services.intent_engine import count_prompt_tokens
+        assert count_prompt_tokens("   ") == 0
+
+    def test_count_prompt_tokens_from_compiled(self, engine, base_intent):
+        """count_prompt_tokens matches the engine's prompt output."""
+        from app.services.intent_engine import count_prompt_tokens
+        compiled = engine.compile(base_intent)
+        token_count = count_prompt_tokens(compiled.positive_prompt)
+        # Should be at least 3 (subject + archetype base tokens)
+        assert token_count >= 3
