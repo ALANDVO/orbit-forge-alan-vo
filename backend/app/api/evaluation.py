@@ -13,11 +13,13 @@ from fastapi import APIRouter, Depends
 
 from app.core.auth import User, require_role
 from app.services.benchmark import run_evaluation
-from app.services.intent_engine import IntentEngine, list_archetypes, list_moods, list_lighting, list_compositions, list_qualities
+from app.services.intent_engine import list_archetypes, list_moods, list_lighting, list_compositions, list_qualities, list_schedulers
+from app.services.intent_engine import IntentEngine
 from app.models.domain import IntentDefinition
 from app.services.benchmark import BENCHMARK_INTENTS, list_benchmark_intents
 
 router = APIRouter(tags=["evaluation"])
+
 
 _engine: IntentEngine | None = None
 
@@ -52,3 +54,9 @@ def get_archetypes() -> dict[str, list[str]]:
         "compositions": list_compositions(),
         "qualities": list_qualities(),
     }
+
+
+@router.get("/schedulers", include_in_schema=True)
+def get_schedulers():
+    """Return available scheduler mappings per archetype."""
+    return dict(list_schedulers())
