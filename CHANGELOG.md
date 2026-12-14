@@ -1,6 +1,20 @@
 # Changelog
 
-## 1.8.0 — work-in-progress checkpoint
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.8.1 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+### Added
+- `/api/v1/evaluation/schedulers` endpoint returning scheduler mappings per archetype.
+- `list_schedulers()` function exposed via API.
+- `TestSchedulersEndpoint` tests covering scheduler endpoint behavior.
+
+### Tests
+- Backend: 91 tests pass (2 new scheduler listing tests added).
 
 Partial code published for continued development. Known issues: STATUS.md.
 

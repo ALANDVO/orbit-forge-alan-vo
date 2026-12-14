@@ -10,6 +10,7 @@ from __future__ import annotations
 import pytest
 
 from app.models.domain import IntentDefinition
+from app.models.schemas import VALID_ARCHETYPES
 
 
 VALID_PAYLOAD = {
@@ -248,3 +249,22 @@ class TestAuthBoundary:
         assert resp.status_code == 200
         assert "access_token" in resp.json()
         assert resp.json()["token_type"] == "bearer"
+
+class TestSchedulersEndpoint:
+    """Tests for the schedulers endpoint."""
+
+    def test_schedulers_endpoint(self, client, auth_headers):
+        resp = client.get("/api/v1/evaluation/schedulers", headers=auth_headers)
+        assert resp.status_code == 200
+        data = resp.json()
+        assert len(data) == 6  # number of archetypes
+        for archetype in VALID_ARCHETYPES:
+            assert archetype in data, f'Missing scheduler for {archetype}'
+
+    def test_schedulers_returns_valid_strings(self, client, auth_headers):
+        resp = client.get("/api/v1/evaluation/schedulers", headers=auth_headers)
+        assert resp.status_code == 200
+        data = resp.json()
+        for archetype, scheduler in data.items():
+            assert isinstance(scheduler, str)
+            assert len(scheduler) > 0
