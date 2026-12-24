@@ -128,8 +128,12 @@ def list_intents(
                 f"ORDER BY created_at DESC",
                 tuple(intent_ids),
             )
+            # Only keep the most recent compiled intent per intent_id
+            # (rows are ORDER BY created_at DESC, so first occurrence wins)
             for row in compiled_rows:
-                compiled_map[row["intent_id"]] = _row_to_compiled(row)
+                iid = row["intent_id"]
+                if iid not in compiled_map:
+                    compiled_map[iid] = _row_to_compiled(row)
 
     intents = [_row_to_intent(r) for r in rows]
     return PaginatedIntents(
