@@ -477,3 +477,12 @@ def count_prompt_tokens(positive_prompt: str) -> int:
     return len(dict.fromkeys(tokens))
 
 
+
+def list_quality_configs() -> dict[str, dict[str, Any]]:
+    """Return detailed quality configuration for each quality level.
+
+    Returns a dict mapping quality name to its step multiplier,
+    CFG multiplier, and resolution settings.
+    Useful for UI display and API consumers.
+    """
+    return dict(QUALITY_MODIFIERS)

@@ -1,6 +1,6 @@
 """Tests for the deterministic Intent Graph Compiler engine.
 
-Covers: determinism (same input → same output), all archetype coverage,
+Covers: determinism (same input -> same output), all archetype coverage,
 mood/lighting/composition variations, quality modifiers, boundary
 conditions, and malformed input handling via the API-layer validators.
 """
@@ -226,6 +226,7 @@ class TestValidation:
         errors = engine.validate(intent)
         assert any("unknown-mood" in e for e in errors)
 
+
 class TestSchedulerListings:
     """Tests for scheduler listing and archetype mappings."""
 
@@ -279,3 +280,20 @@ class TestPromptTokenCount:
         token_count = count_prompt_tokens(compiled.positive_prompt)
         # Should be at least 3 (subject + archetype base tokens)
         assert token_count >= 3
+
+    def test_list_quality_configs(self):
+        """List quality configurations with step/cfg/resolution details."""
+        from app.services.intent_engine import list_quality_configs
+        configs = list_quality_configs()
+        assert "standard" in configs
+        assert "hd" in configs
+        assert "uhd" in configs
+        assert configs["standard"]["step_mult"] == 1.0
+        assert configs["hd"]["step_mult"] == 1.25
+        assert configs["uhd"]["step_mult"] == 1.5
+        assert configs["standard"]["width"] == 1024
+        assert configs["hd"]["width"] == 1536
+        assert configs["uhd"]["width"] == 2048
+        assert configs["standard"]["height"] == 1024
+        assert configs["hd"]["height"] == 1536
+        assert configs["uhd"]["height"] == 2048
