@@ -1,6 +1,18 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
+## 1.11.0 — work-in-progress checkpoint
+
+### Added
+- `list_quality_configs()` function in `app.services.intent_engine` exposing available quality presets (standard, hd, uhd) with step/cfg/resolution details.
+- `TestListQualityConfigs` test covering quality configuration listing.
+
+### Tests
+- Backend: 92 tests pass (1 new test added for quality configs listing).
 
 Partial code published for continued development. Known issues: STATUS.md.
 
